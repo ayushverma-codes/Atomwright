@@ -1,0 +1,46 @@
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The simulation settings are not valid. Fix the highlighted fields.",
+    "details": {
+      "ok": false,
+      "resolved": null,
+      "preview": null,
+      "warnings": [],
+      "errors": [
+        {
+          "code": "MATERIAL_UNSUPPORTED",
+          "field": "material",
+          "message": "Unsupported material: \"gold\". Only copper (Cu) and nickel (Ni) crystals are supported.",
+          "severity": "error",
+          "value": null,
+          "limit": null
+        },
+        {
+          "code": "TEMPERATURE_TOO_HIGH",
+          "field": "temperature",
+          "message": "Temperature 1500 K is above the 1000 K limit.",
+          "severity": "error",
+          "value": null,
+          "limit": null
+        },
+        {
+          "code": "ATOMS_TOO_MANY",
+          "field": "atoms",
+          "message": "8000 atoms is above the 5000-atom limit.",
+          "severity": "error",
+          "value": null,
+          "limit": null
+        },
+        {
+          "code": "RUN_TOO_LONG",
+          "field": "run_length",
+          "message": "Run length 100 ps is above the 50 ps limit.",
+          "severity": "error",
+          "value": null,
+          "limit": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "AI_TIMEOUT",
+    "message": "The AI assistant did not respond within 45 s. Try again or fill in the form manually.",
+    "details": null
+  }
+}

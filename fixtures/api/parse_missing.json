@@ -1,0 +1,78 @@
+{
+  "extraction": {
+    "material_requested": "copper",
+    "material_source": "explicit",
+    "unsupported_requests": [],
+    "temperature": {
+      "value": null,
+      "unit": null,
+      "source": "absent"
+    },
+    "atoms": {
+      "value": null,
+      "unit": null,
+      "source": "absent"
+    },
+    "run_length": {
+      "value": null,
+      "unit": null,
+      "source": "absent"
+    },
+    "pressure": {
+      "value": null,
+      "unit": null,
+      "source": "absent"
+    }
+  },
+  "prefill": {
+    "material": "Cu",
+    "temperature": null,
+    "temperature_unit": "K",
+    "atoms": null,
+    "run_length": null,
+    "run_length_unit": "ps",
+    "pressure": null,
+    "pressure_unit": "atm",
+    "sources": {
+      "material": "explicit",
+      "temperature": "absent",
+      "atoms": "absent",
+      "run_length": "absent",
+      "pressure": "absent"
+    }
+  },
+  "validation": {
+    "ok": false,
+    "resolved": null,
+    "preview": null,
+    "warnings": [],
+    "errors": [
+      {
+        "code": "TEMPERATURE_MISSING",
+        "field": "temperature",
+        "message": "Temperature is not specified. Enter a value above 0 K and up to 1000 K.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      },
+      {
+        "code": "ATOMS_MISSING",
+        "field": "atoms",
+        "message": "Number of atoms is not specified. Enter a value from 108 to 5000.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      },
+      {
+        "code": "RUN_LENGTH_MISSING",
+        "field": "run_length",
+        "message": "Run length is not specified. Enter a value from 1 to 50 ps.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      }
+    ]
+  },
+  "model": "qwen3:4b-instruct",
+  "latency_ms": 2100
+}

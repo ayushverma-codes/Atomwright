@@ -1,0 +1,43 @@
+{
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_model": "qwen3:4b-instruct",
+  "limits": {
+    "materials": [
+      "Cu",
+      "Ni"
+    ],
+    "temperature_K": {
+      "min_exclusive": 0,
+      "max_inclusive": 1000
+    },
+    "atoms": {
+      "min": 108,
+      "max": 5000
+    },
+    "run_length_ps": {
+      "min": 1,
+      "max": 50
+    },
+    "pressure_atm": 1
+  },
+  "units": {
+    "temperature": [
+      "K",
+      "C",
+      "F"
+    ],
+    "run_length": [
+      "fs",
+      "ps",
+      "ns"
+    ],
+    "pressure": [
+      "atm",
+      "bar",
+      "Pa",
+      "kPa",
+      "MPa",
+      "GPa"
+    ]
+  }
+}

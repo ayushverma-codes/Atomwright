@@ -1,0 +1,62 @@
+event: snapshot
+id: 1
+data: {"project": "demo-1", "run_id": "20261231T121503Z_cu_300K_500at_20ps", "schema_version": 1, "status": "running", "created_at": "2026-12-31T12:15:03Z", "started_at": "2026-12-31T12:15:03Z", "finished_at": null, "wall_seconds": null, "settings": {"material": "Cu", "potential_file": "Cu_u3.eam", "lattice": "fcc", "lattice_constant_A": 3.615, "temperature_K": 300, "pressure_bar": 1.01325, "atoms_requested": 500, "atoms_actual": 500, "cells": [5, 5, 5], "run_length_ps": 20, "timestep_ps": 0.001, "total_steps": 20000, "thermo_every": 50, "ensemble": "npt", "t_damp_ps": 0.1, "p_damp_ps": 1, "seed": 4928459, "template_version": "md-npt-v1"}, "versions": {"app": "1.0.0", "lammps": "22 Jul 2025", "template": "md-npt-v1", "python": "3.12.16"}, "last_progress": {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 0, "total_steps": 20000, "sim_time_ps": 0, "percent": 0, "elapsed_s": 0, "eta_s": 20, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}, "averaging_window": null, "results": null, "warnings": [], "error": null, "stop_reason": null, "files": {"input": "input.lammps", "log": "log.lammps"}}
+
+: delay_ms=250
+event: progress
+id: 2
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 2000, "total_steps": 20000, "sim_time_ps": 2, "percent": 10, "elapsed_s": 2, "eta_s": 18, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 3
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 4000, "total_steps": 20000, "sim_time_ps": 4, "percent": 20, "elapsed_s": 4, "eta_s": 16, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 4
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 6000, "total_steps": 20000, "sim_time_ps": 6, "percent": 30, "elapsed_s": 6, "eta_s": 14, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 5
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 8000, "total_steps": 20000, "sim_time_ps": 8, "percent": 40, "elapsed_s": 8, "eta_s": 12, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 6
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 10000, "total_steps": 20000, "sim_time_ps": 10, "percent": 50, "elapsed_s": 10, "eta_s": 10, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 7
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 12000, "total_steps": 20000, "sim_time_ps": 12, "percent": 60, "elapsed_s": 12, "eta_s": 8, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 8
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 14000, "total_steps": 20000, "sim_time_ps": 14, "percent": 70, "elapsed_s": 14, "eta_s": 6, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 9
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 16000, "total_steps": 20000, "sim_time_ps": 16, "percent": 80, "elapsed_s": 16, "eta_s": 4, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 10
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 18000, "total_steps": 20000, "sim_time_ps": 18, "percent": 90, "elapsed_s": 18, "eta_s": 2, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+: delay_ms=250
+event: progress
+id: 11
+data: {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 20000, "total_steps": 20000, "sim_time_ps": 20, "percent": 100, "elapsed_s": 20, "eta_s": 0, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}
+
+event: log
+id: 12
+data: {"lines": ["Loop time of 20 on 1 procs"]}
+
+event: status
+id: 13
+data: {"status": "completed", "record": {"project": "demo-1", "run_id": "20261231T121503Z_cu_300K_500at_20ps", "schema_version": 1, "status": "completed", "created_at": "2026-12-31T12:15:03Z", "started_at": "2026-12-31T12:15:03Z", "finished_at": "2026-12-31T12:15:23Z", "wall_seconds": 20, "settings": {"material": "Cu", "potential_file": "Cu_u3.eam", "lattice": "fcc", "lattice_constant_A": 3.615, "temperature_K": 300, "pressure_bar": 1.01325, "atoms_requested": 500, "atoms_actual": 500, "cells": [5, 5, 5], "run_length_ps": 20, "timestep_ps": 0.001, "total_steps": 20000, "thermo_every": 50, "ensemble": "npt", "t_damp_ps": 0.1, "p_damp_ps": 1, "seed": 4928459, "template_version": "md-npt-v1"}, "versions": {"app": "1.0.0", "lammps": "22 Jul 2025", "template": "md-npt-v1", "python": "3.12.16"}, "last_progress": {"run_id": "20261231T121503Z_cu_300K_500at_20ps", "step": 20000, "total_steps": 20000, "sim_time_ps": 20, "percent": 100, "elapsed_s": 20, "eta_s": 0, "temperature_K": 301.7, "pe_per_atom_eV": -3.4981, "density_g_cm3": 8.807}, "averaging_window": {"rule": "second_half", "from_step": 10000, "to_step": 20000, "from_ps": 10, "to_ps": 20, "n_samples": 201, "display": "second half (10–20 ps), 201 samples"}, "results": [{"quantity": "temperature", "label": "Temperature", "unit": "K", "mean": 300.4, "std": 6.1, "n_samples": 201, "display_mean": "300.4", "display_std": "6.1"}, {"quantity": "pe_per_atom", "label": "Potential energy per atom", "unit": "eV/atom", "mean": -3.4987, "std": 0.0021, "n_samples": 201, "display_mean": "-3.4987", "display_std": "0.0021"}, {"quantity": "density", "label": "Density", "unit": "g/cm³", "mean": 8.806, "std": 0.012, "n_samples": 201, "display_mean": "8.806", "display_std": "0.012"}], "warnings": [], "error": null, "stop_reason": null, "files": {"input": "input.lammps", "log": "log.lammps"}}}
+

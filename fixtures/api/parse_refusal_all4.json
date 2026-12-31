@@ -1,0 +1,86 @@
+{
+  "extraction": {
+    "material_requested": "gold",
+    "material_source": "explicit",
+    "unsupported_requests": [],
+    "temperature": {
+      "value": 1500,
+      "unit": "K",
+      "source": "explicit"
+    },
+    "atoms": {
+      "value": 8000,
+      "unit": null,
+      "source": "explicit"
+    },
+    "run_length": {
+      "value": 100,
+      "unit": "ps",
+      "source": "explicit"
+    },
+    "pressure": {
+      "value": null,
+      "unit": null,
+      "source": "absent"
+    }
+  },
+  "prefill": {
+    "material": "gold",
+    "temperature": 1500,
+    "temperature_unit": "K",
+    "atoms": 8000,
+    "run_length": 100,
+    "run_length_unit": "ps",
+    "pressure": null,
+    "pressure_unit": "atm",
+    "sources": {
+      "material": "explicit",
+      "temperature": "explicit",
+      "atoms": "explicit",
+      "run_length": "explicit",
+      "pressure": "absent"
+    }
+  },
+  "validation": {
+    "ok": false,
+    "resolved": null,
+    "preview": null,
+    "warnings": [],
+    "errors": [
+      {
+        "code": "MATERIAL_UNSUPPORTED",
+        "field": "material",
+        "message": "Unsupported material: \"gold\". Only copper (Cu) and nickel (Ni) crystals are supported.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      },
+      {
+        "code": "TEMPERATURE_TOO_HIGH",
+        "field": "temperature",
+        "message": "Temperature 1500 K is above the 1000 K limit.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      },
+      {
+        "code": "ATOMS_TOO_MANY",
+        "field": "atoms",
+        "message": "8000 atoms is above the 5000-atom limit.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      },
+      {
+        "code": "RUN_TOO_LONG",
+        "field": "run_length",
+        "message": "Run length 100 ps is above the 50 ps limit.",
+        "severity": "error",
+        "value": null,
+        "limit": null
+      }
+    ]
+  },
+  "model": "qwen3:4b-instruct",
+  "latency_ms": 2100
+}
