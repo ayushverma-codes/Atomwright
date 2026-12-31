@@ -1,0 +1,317 @@
+{
+  "version": "1.0.0",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "scenario": "default",
+      "status": 200,
+      "model": "HealthResponse",
+      "file": "health_online.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "scenario": "offline",
+      "status": 200,
+      "model": "HealthResponse",
+      "file": "health_offline.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "scenario": "model_missing",
+      "status": 200,
+      "model": "HealthResponse",
+      "file": "health_model_missing.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config",
+      "scenario": "default",
+      "status": 200,
+      "model": "ConfigResponse",
+      "file": "config.json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/config",
+      "scenario": "default",
+      "status": 200,
+      "model": "ConfigResponse",
+      "file": "config.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "scenario": "default",
+      "status": 200,
+      "model": "ProjectList",
+      "file": "projects.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "scenario": "default",
+      "status": 201,
+      "model": "Project",
+      "file": "project_created.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs",
+      "scenario": "default",
+      "status": 200,
+      "model": "RunList",
+      "file": "runs_list.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "default",
+      "status": 200,
+      "model": "ParseResponse",
+      "file": "parse_ok_cu300.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "v22",
+      "status": 200,
+      "model": "ParseResponse",
+      "file": "parse_refusal_all4.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "missing",
+      "status": 200,
+      "model": "ParseResponse",
+      "file": "parse_missing.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "inferred",
+      "status": 200,
+      "model": "ParseResponse",
+      "file": "parse_inferred.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/validate",
+      "scenario": "default",
+      "status": 200,
+      "model": "ValidationResult",
+      "file": "validate_ok_500.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/validate",
+      "scenario": "adjusted",
+      "status": 200,
+      "model": "ValidationResult",
+      "file": "validate_ok_1000_adjusted.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/validate",
+      "scenario": "v22",
+      "status": 200,
+      "model": "ValidationResult",
+      "file": "validate_errors_v22.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs",
+      "scenario": "default",
+      "status": 202,
+      "model": "RunAccepted",
+      "file": "run_accepted.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/active",
+      "scenario": "default",
+      "status": 200,
+      "model": "ActiveRun",
+      "file": "active_idle.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/active",
+      "scenario": "running",
+      "status": 200,
+      "model": "ActiveRun",
+      "file": "active_running.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}",
+      "scenario": "default",
+      "status": 200,
+      "model": "RunRecord",
+      "file": "run_completed.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}",
+      "scenario": "running",
+      "status": 200,
+      "model": "RunRecord",
+      "file": "run_running.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}",
+      "scenario": "failed",
+      "status": 200,
+      "model": "RunRecord",
+      "file": "run_failed.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}",
+      "scenario": "stopped",
+      "status": 200,
+      "model": "RunRecord",
+      "file": "run_stopped.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}",
+      "scenario": "interrupted",
+      "status": 200,
+      "model": "RunRecord",
+      "file": "run_interrupted.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs/{run_id}/stop",
+      "scenario": "default",
+      "status": 200,
+      "model": "RunRecord",
+      "file": "run_stopped.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs/{run_id}/summarize",
+      "scenario": "default",
+      "status": 200,
+      "model": "SummaryResponse",
+      "file": "summary_ai.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs/{run_id}/summarize",
+      "scenario": "summary_offline",
+      "status": 200,
+      "model": "SummaryResponse",
+      "file": "summary_fallback_offline.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs/{run_id}/summarize",
+      "scenario": "summary_fidelity",
+      "status": 200,
+      "model": "SummaryResponse",
+      "file": "summary_fallback_fidelity.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}/stream",
+      "scenario": "default",
+      "status": 200,
+      "model": null,
+      "file": "sse/reference_run.sse"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}/stream",
+      "scenario": "failed",
+      "status": 200,
+      "model": null,
+      "file": "sse/failed_run.sse"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project}/runs/{run_id}/stream",
+      "scenario": "stopped",
+      "status": 200,
+      "model": null,
+      "file": "sse/stopped_run.sse"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "offline",
+      "status": 503,
+      "model": "ErrorEnvelope",
+      "file": "error_ollama_unreachable.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "model_missing",
+      "status": 503,
+      "model": "ErrorEnvelope",
+      "file": "error_model_not_found.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "ai_timeout",
+      "status": 504,
+      "model": "ErrorEnvelope",
+      "file": "error_ai_timeout.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/parse",
+      "scenario": "ai_bad_output",
+      "status": 502,
+      "model": "ErrorEnvelope",
+      "file": "error_ai_bad_output.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs",
+      "scenario": "busy",
+      "status": 409,
+      "model": "ErrorEnvelope",
+      "file": "error_run_busy.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs",
+      "scenario": "validation_failed",
+      "status": 422,
+      "model": "ErrorEnvelope",
+      "file": "error_validation_failed.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project}/runs/{run_id}/summarize",
+      "scenario": "run_not_completed",
+      "status": 409,
+      "model": "ErrorEnvelope",
+      "file": "error_run_not_completed.json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "scenario": "workspace",
+      "status": 503,
+      "model": "ErrorEnvelope",
+      "file": "error_workspace_unavailable.json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "scenario": "bad_name",
+      "status": 400,
+      "model": "ErrorEnvelope",
+      "file": "error_project_name_invalid.json"
+    }
+  ]
+}

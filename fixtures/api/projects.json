@@ -1,0 +1,10 @@
+{
+  "projects": [
+    {
+      "name": "demo-1",
+      "path": "/workspace/demo-1",
+      "created": false,
+      "run_count": 1
+    }
+  ]
+}

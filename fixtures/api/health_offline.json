@@ -1,0 +1,26 @@
+{
+  "app": "ok",
+  "version": "1.0.0",
+  "workspace": {
+    "mounted": true,
+    "writable": true,
+    "path": "/workspace"
+  },
+  "lammps": {
+    "ok": true,
+    "version": "22 Jul 2025",
+    "eam": true,
+    "potentials": [
+      "Cu_u3.eam",
+      "Ni_u3.eam"
+    ]
+  },
+  "ollama": {
+    "status": "offline",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen3:4b-instruct",
+    "latency_ms": null,
+    "detail": "AI assistant is offline (could not reach Ollama at http://127.0.0.1:11434). You can still fill in the form manually."
+  },
+  "active_run": null
+}

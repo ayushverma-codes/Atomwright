@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "RUN_BUSY",
+    "message": "Another simulation is already running. Stop it or wait for it to finish.",
+    "details": null
+  }
+}

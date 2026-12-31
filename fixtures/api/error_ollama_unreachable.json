@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "OLLAMA_UNREACHABLE",
+    "message": "AI assistant is offline (could not reach Ollama at http://127.0.0.1:11434). You can still fill in the form manually.",
+    "details": null
+  }
+}

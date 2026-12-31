@@ -1,0 +1,21 @@
+{
+  "text": "The simulation followed 500 atoms of copper (Cu) at a target temperature of 300 K and a pressure of 1 atm. The run lasted 20 ps. The reported averages use the second half (10–20 ps), with 201 samples. The mean temperature was 300.4 K with a standard deviation of 6.1 K. The potential energy per atom averaged -3.4987 eV/atom with a standard deviation of 0.0021 eV/atom. The mean density was 8.806 g/cm³ with a standard deviation of 0.012 g/cm³. The run reported no warnings.",
+  "source": "ai",
+  "model": "qwen3:4b-instruct",
+  "fidelity_check": "passed",
+  "facts": {
+    "material": "copper (Cu)",
+    "atoms": "500",
+    "pressure": "1 atm",
+    "target_temperature": "300 K",
+    "run_length": "20 ps",
+    "averaging": "second half (10–20 ps), 201 samples",
+    "temperature_mean": "300.4 K",
+    "temperature_std": "6.1 K",
+    "pe_per_atom_mean": "-3.4987 eV/atom",
+    "pe_per_atom_std": "0.0021 eV/atom",
+    "density_mean": "8.806 g/cm³",
+    "density_std": "0.012 g/cm³",
+    "warnings": "none"
+  }
+}

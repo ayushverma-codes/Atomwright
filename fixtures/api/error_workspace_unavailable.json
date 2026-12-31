@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "WORKSPACE_UNAVAILABLE",
+    "message": "No writable workspace is mounted at /workspace. Start the container with -v <host-folder>:/workspace.",
+    "details": null
+  }
+}

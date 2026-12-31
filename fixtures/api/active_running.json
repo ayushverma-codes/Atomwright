@@ -1,0 +1,63 @@
+{
+  "run": {
+    "project": "demo-1",
+    "run_id": "20261231T121503Z_cu_300K_500at_20ps",
+    "schema_version": 1,
+    "status": "running",
+    "created_at": "2026-12-31T12:15:03Z",
+    "started_at": "2026-12-31T12:15:03Z",
+    "finished_at": null,
+    "wall_seconds": null,
+    "settings": {
+      "material": "Cu",
+      "potential_file": "Cu_u3.eam",
+      "lattice": "fcc",
+      "lattice_constant_A": 3.615,
+      "temperature_K": 300,
+      "pressure_bar": 1.01325,
+      "atoms_requested": 500,
+      "atoms_actual": 500,
+      "cells": [
+        5,
+        5,
+        5
+      ],
+      "run_length_ps": 20,
+      "timestep_ps": 0.001,
+      "total_steps": 20000,
+      "thermo_every": 50,
+      "ensemble": "npt",
+      "t_damp_ps": 0.1,
+      "p_damp_ps": 1,
+      "seed": 4928459,
+      "template_version": "md-npt-v1"
+    },
+    "versions": {
+      "app": "1.0.0",
+      "lammps": "22 Jul 2025",
+      "template": "md-npt-v1",
+      "python": "3.12.16"
+    },
+    "last_progress": {
+      "run_id": "20261231T121503Z_cu_300K_500at_20ps",
+      "step": 0,
+      "total_steps": 20000,
+      "sim_time_ps": 0,
+      "percent": 0,
+      "elapsed_s": 0,
+      "eta_s": 20,
+      "temperature_K": 301.7,
+      "pe_per_atom_eV": -3.4981,
+      "density_g_cm3": 8.807
+    },
+    "averaging_window": null,
+    "results": null,
+    "warnings": [],
+    "error": null,
+    "stop_reason": null,
+    "files": {
+      "input": "input.lammps",
+      "log": "log.lammps"
+    }
+  }
+}

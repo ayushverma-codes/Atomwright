@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "ATOMS_ADJUSTED",
+      "field": "atoms",
+      "message": "Adjusted 1000 → 1008 atoms (6×6×7 FCC unit cells) to fit a crystal lattice.",
+      "severity": "warning",
+      "value": null,
+      "limit": null
+    }
+  ],
+  "resolved": {
+    "material": "Cu",
+    "potential_file": "Cu_u3.eam",
+    "lattice": "fcc",
+    "lattice_constant_A": 3.615,
+    "temperature_K": 300,
+    "pressure_bar": 1.01325,
+    "atoms_requested": 1000,
+    "atoms_actual": 1008,
+    "cells": [
+      6,
+      6,
+      7
+    ],
+    "run_length_ps": 20,
+    "timestep_ps": 0.001,
+    "total_steps": 20000,
+    "thermo_every": 50,
+    "ensemble": "npt",
+    "t_damp_ps": 0.1,
+    "p_damp_ps": 1,
+    "seed": 4928459,
+    "template_version": "md-npt-v1"
+  },
+  "preview": {
+    "atoms": "Requested 1000 → actual 1008 atoms (6×6×7 FCC unit cells)",
+    "steps": 20000,
+    "est_runtime_s": 30
+  }
+}

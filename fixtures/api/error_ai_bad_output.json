@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "AI_BAD_OUTPUT",
+    "message": "The AI response could not be understood. Please fill in or correct the form manually.",
+    "details": null
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "PROJECT_NAME_INVALID",
+    "message": "Project names may contain only letters, digits, \".\", \"_\" and \"-\" (max 64).",
+    "details": null
+  }
+}

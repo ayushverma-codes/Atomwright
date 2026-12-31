@@ -1,0 +1,7 @@
+{
+  "project": "demo-1",
+  "run_id": "20261231T121503Z_cu_300K_500at_20ps",
+  "status": "running",
+  "folder": "demo-1/runs/20261231T121503Z_cu_300K_500at_20ps",
+  "stream_url": "/api/projects/demo-1/runs/20261231T121503Z_cu_300K_500at_20ps/stream"
+}

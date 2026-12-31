@@ -1,0 +1,26 @@
+{
+  "app": "ok",
+  "version": "1.0.0",
+  "workspace": {
+    "mounted": true,
+    "writable": true,
+    "path": "/workspace"
+  },
+  "lammps": {
+    "ok": true,
+    "version": "22 Jul 2025",
+    "eam": true,
+    "potentials": [
+      "Cu_u3.eam",
+      "Ni_u3.eam"
+    ]
+  },
+  "ollama": {
+    "status": "model_missing",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen3:4b-instruct",
+    "latency_ms": null,
+    "detail": "Model \"qwen3:4b-instruct\" is not installed in Ollama. Run: ollama pull qwen3:4b-instruct"
+  },
+  "active_run": null
+}
