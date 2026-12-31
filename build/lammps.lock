@@ -1,0 +1,3 @@
+LAMMPS_VERSION=30Sep2026_update2
+LAMMPS_URL=https://download.lammps.org/static/lammps-linux-x86_64-30Sep2026_update2.tar.gz
+LAMMPS_SHA256=e100bf5303efe76196a76cab59d71b304dc9a457bb8b8d27032f601af98deb0e
