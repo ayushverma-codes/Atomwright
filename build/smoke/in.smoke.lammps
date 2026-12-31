@@ -1,0 +1,15 @@
+units metal
+atom_style atomic
+boundary p p p
+lattice fcc 3.615
+region cell block 0 3 0 3 0 3
+create_box 1 cell
+create_atoms 1 box
+mass 1 63.546
+pair_style eam
+pair_coeff * * Cu_u3.eam
+velocity all create 300 4928459
+fix integrate all nve
+thermo 50
+thermo_style custom step temp pe etotal
+run 200
