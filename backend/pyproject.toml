@@ -26,3 +26,5 @@ include = ["atomwright*"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"
+# ".." = repo root (tools/, fixtures/); "tests" = shared test helpers (backend/tests/helpers.py)
+pythonpath = ["..", "tests"]
