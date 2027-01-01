@@ -1,10 +1,14 @@
-"""Shared test helpers: repo paths, normative doc lookup, JSONL loading and the MERGE_CONTRACT §8.1
-matching semantics for fixtures/validation_cases.jsonl (used by the unit and HTTP dataset tests)."""
+"""Shared test helpers: repo paths, normative doc lookup, JSONL loading, the MERGE_CONTRACT §8.1
+matching semantics for fixtures/validation_cases.jsonl (used by the unit and HTTP dataset tests), and a
+handle on a running tools/fake_ollama process."""
 import json
 import math
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
 from atomwright.contracts.models import Issue
@@ -93,3 +97,42 @@ def issue_mismatches(expect: dict[str, Any], errors: list[Issue], warnings: list
         if not any(x.code == w["code"] and ("message" not in w or x.message == w["message"]) for x in warnings):
             out.append(f"warning not found: {w} in {[(x.code, x.message) for x in warnings]}")
     return out
+
+
+# --- fake Ollama process (tools/fake_ollama) ------------------------------------------------------
+
+class FakeOllama:
+    """A running `python -m tools.fake_ollama` subprocess on a free port."""
+
+    def __init__(self, *args: str):
+        self.proc = subprocess.Popen(
+            [sys.executable, "-m", "tools.fake_ollama", "--port", "0", *args],
+            cwd=REPO_ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        )
+        first = self.proc.stdout.readline().strip()
+        if not first.startswith("fake_ollama listening on "):
+            self.proc.kill()
+            _, err = self.proc.communicate(timeout=5)
+            raise RuntimeError(f"fake_ollama did not start: {first!r} {err!r}")
+        self.url = first.rsplit(" ", 1)[1]
+
+    def set_scenario(self, scenario: str, extraction: dict | None = None) -> None:
+        body: dict[str, Any] = {"scenario": scenario}
+        if extraction is not None:
+            body["extraction"] = extraction
+        httpx.post(f"{self.url}/__scenario", json=body, timeout=5).raise_for_status()
+
+    def last_request(self) -> Any:
+        return httpx.get(f"{self.url}/__last_request", timeout=5).json()
+
+    def stop(self) -> None:
+        if self.proc.poll() is None:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait(timeout=5)
+        for stream in (self.proc.stdout, self.proc.stderr):
+            if stream:
+                stream.close()

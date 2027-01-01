@@ -1,7 +1,7 @@
 """Shared pytest fixtures for Jiban's backend suites (unit, integration, contract).
 
-Grows with each Phase 1 task group (task 0.4): the app/TestClient fixture arrives with the API,
-the fake_ollama fixture and the --live-ollama option with the AI layer.
+Grows with each Phase 1 task group (task 0.4): the app/TestClient fixture arrives with the API and
+the --live-ollama option with the AI layer.
 """
 from collections.abc import Iterator
 from pathlib import Path
@@ -10,6 +10,7 @@ import pytest
 
 from atomwright import telemetry
 from atomwright.contracts.telemetry import TelemetryEvent
+from helpers import FakeOllama
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -38,3 +39,19 @@ def telemetry_events() -> Iterator[list[TelemetryEvent]]:
     """Every telemetry event emitted during the test (after level filtering)."""
     with telemetry.capture() as events:
         yield events
+
+
+@pytest.fixture(scope="session")
+def _fake_ollama_server() -> Iterator[FakeOllama]:
+    server = FakeOllama("--slow-seconds", "60")
+    try:
+        yield server
+    finally:
+        server.stop()
+
+
+@pytest.fixture
+def fake_ollama(_fake_ollama_server: FakeOllama) -> FakeOllama:
+    """The session's fake Ollama, reset to the `ok` scenario (recorded request cleared) for each test."""
+    _fake_ollama_server.set_scenario("ok")
+    return _fake_ollama_server
