@@ -1,7 +1,10 @@
 """Shared pytest fixtures for Jiban's backend suites (unit, integration, contract).
 
-Grows with each Phase 1 task group (task 0.4): the app/TestClient fixture arrives with the API and
-the --live-ollama option with the AI layer.
+Grows with each Phase 1 task group (task 0.4): the app/TestClient fixture arrives with the API.
+
+Options: `--live-ollama` runs the `ai_mode: "live"` rows of fixtures/extraction_prompts.jsonl against a
+real Ollama (`--ollama-url`, default http://127.0.0.1:11434; `--ollama-model`, default qwen3:4b-instruct).
+Without it those rows are skipped with the reason shown by `-ra`.
 """
 from collections.abc import Iterator
 from pathlib import Path
@@ -13,6 +16,14 @@ from atomwright.contracts.telemetry import TelemetryEvent
 from helpers import FakeOllama
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    group = parser.getgroup("atomwright")
+    group.addoption("--live-ollama", action="store_true", default=False,
+                    help="run live extraction rows against a real Ollama")
+    group.addoption("--ollama-url", default="http://127.0.0.1:11434", help="Ollama URL for --live-ollama")
+    group.addoption("--ollama-model", default="qwen3:4b-instruct", help="model for --live-ollama")
 
 
 @pytest.fixture(autouse=True)
@@ -55,3 +66,11 @@ def fake_ollama(_fake_ollama_server: FakeOllama) -> FakeOllama:
     """The session's fake Ollama, reset to the `ok` scenario (recorded request cleared) for each test."""
     _fake_ollama_server.set_scenario("ok")
     return _fake_ollama_server
+
+
+@pytest.fixture
+def live_ollama(request: pytest.FixtureRequest) -> tuple[str, str]:
+    """(url, model) of the real Ollama, or skip when --live-ollama was not given."""
+    if not request.config.getoption("--live-ollama"):
+        pytest.skip("live extraction row: run with --live-ollama (needs Ollama with the model pulled)")
+    return request.config.getoption("--ollama-url"), request.config.getoption("--ollama-model")
