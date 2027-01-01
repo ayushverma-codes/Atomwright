@@ -1,6 +1,9 @@
 """Shared pytest fixtures for Jiban's backend suites (unit, integration, contract).
 
-Grows with each Phase 1 task group (task 0.4): the app/TestClient fixture arrives with the API.
+Grows with each Phase 1 task group (task 0.4). API tests use `client`: a TestClient over create_app()
+with a fresh workspace, the session's fake Ollama, tools/fake_lmp and a potentials folder holding both
+potential files (`api_env` returns those paths). The lifespan does not run unless a test enters
+`with client:`.
 
 Options: `--live-ollama` runs the `ai_mode: "live"` rows of fixtures/extraction_prompts.jsonl against a
 real Ollama (`--ollama-url`, default http://127.0.0.1:11434; `--ollama-model`, default qwen3:4b-instruct).
@@ -10,8 +13,10 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 from atomwright import telemetry
+from atomwright.api import create_app
 from atomwright.contracts.telemetry import TelemetryEvent
 from helpers import FakeOllama
 
@@ -74,3 +79,22 @@ def live_ollama(request: pytest.FixtureRequest) -> tuple[str, str]:
     if not request.config.getoption("--live-ollama"):
         pytest.skip("live extraction row: run with --live-ollama (needs Ollama with the model pulled)")
     return request.config.getoption("--ollama-url"), request.config.getoption("--ollama-model")
+
+
+@pytest.fixture
+def api_env(workspace: Path, fake_ollama: FakeOllama, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict:
+    """Environment for an API test; returns the paths and the fake Ollama it points at."""
+    potentials = tmp_path / "potentials"
+    potentials.mkdir()
+    for name in ("Cu_u3.eam", "Ni_u3.eam"):
+        (potentials / name).write_text("fake potential\n", encoding="utf-8")
+    lmp = REPO_ROOT / "tools" / "fake_lmp" / "fake_lmp.py"
+    monkeypatch.setenv("ATOMWRIGHT_OLLAMA_URL", fake_ollama.url)
+    monkeypatch.setenv("ATOMWRIGHT_LMP_PATH", str(lmp))
+    monkeypatch.setenv("ATOMWRIGHT_POTENTIALS_DIR", str(potentials))
+    return {"workspace": workspace, "potentials": potentials, "lmp": lmp, "fake_ollama": fake_ollama}
+
+
+@pytest.fixture
+def client(api_env: dict) -> TestClient:
+    return TestClient(create_app())

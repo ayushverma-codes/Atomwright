@@ -157,9 +157,10 @@ def parse_config_update(payload: Any) -> ConfigUpdate:
         raise ConfigInvalid(str(loc[0])) from None
 
 
-def save_update(update: ConfigUpdate) -> Settings:
-    """Merge `update` (None = leave unchanged) into settings.json atomically; return the new settings."""
-    workspace = workspace_dir()
+def save_update(update: ConfigUpdate, workspace: Path | None = None) -> Settings:
+    """Merge `update` (None = leave unchanged) into settings.json atomically; return the new settings.
+    `workspace` defaults to ATOMWRIGHT_WORKSPACE (an app built with fixed Settings passes its own)."""
+    workspace = workspace or workspace_dir()
     merged = read_saved(workspace)
     merged.update({k: v for k, v in update.model_dump().items() if v is not None})
     path = settings_path(workspace)

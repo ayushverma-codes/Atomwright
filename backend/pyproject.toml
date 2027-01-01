@@ -28,3 +28,6 @@ include = ["atomwright*"]
 addopts = "-ra"
 # ".." = repo root (tools/, fixtures/); "tests" = shared test helpers (backend/tests/helpers.py)
 pythonpath = ["..", "tests"]
+# Starlette 1.x's TestClient prefers the separate `httpx2` package and warns when it falls back to httpx.
+# httpx is what the lock pins (and what the app's Ollama client uses), so that one warning is silenced.
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated:starlette.exceptions.StarletteDeprecationWarning"]

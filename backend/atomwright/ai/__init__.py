@@ -8,10 +8,10 @@ from .health import probe
 from .normalize import normalize_extraction
 from .ollama import OllamaClient
 from .parsing import parse_extraction, strip_think
-from .pipeline import emit_validate_completed, error_for, parse_prompt
+from .pipeline import check_model_ready, emit_validate_completed, error_for, parse_prompt
 from .prompts import PROMPT_VERSION, STRICT_SYSTEM_PROMPT, SYSTEM_PROMPT
 from .schema import extraction_json_schema
 
-__all__ = ["PROMPT_VERSION", "STRICT_SYSTEM_PROMPT", "SYSTEM_PROMPT", "OllamaClient", "emit_validate_completed",
-           "error_for", "extraction_json_schema", "normalize_extraction", "parse_extraction", "parse_prompt",
-           "probe", "run_extraction", "strip_think"]
+__all__ = ["PROMPT_VERSION", "STRICT_SYSTEM_PROMPT", "SYSTEM_PROMPT", "OllamaClient", "check_model_ready",
+           "emit_validate_completed", "error_for", "extraction_json_schema", "normalize_extraction",
+           "parse_extraction", "parse_prompt", "probe", "run_extraction", "strip_think"]
